@@ -21,3 +21,16 @@ python3 tools/package_msi.py ../windows-output/bundle ../deliverables
 ```
 
 For the first dependency restore, omit the offline flag if the package cache has not been populated. Android release builds require your private signing configuration. The Windows x64 installer uses an unsigned preview runner and the matching Flutter debug engine. For a native Windows release, use MSVC with Flutter on Windows. Microsoft Edge WebView2 Runtime supports the separate WebRTC host.
+
+## WebRTC browser tests
+
+These tests start a temporary local copy of [RakkoDock-Backend](https://github.com/Sentinel-Android/RakkoDock-Backend) on a random loopback port. Use Java 21, Python 3.10 or newer with Playwright, and Chromium. The peer test also needs Dart and the app dependencies from Flutter. No hosted service or production credentials are required.
+
+Build the backend JAR in a sibling `RakkoDock-Backend` checkout using the [build instructions](https://github.com/Sentinel-Android/RakkoDock-Backend#get-the-source-and-build-the-jar). If the JAR is elsewhere, set `RAKKODOCK_BACKEND_JAR` to its absolute path. Set `FTP_TEST_CHROMIUM` to the Chromium or Chrome executable. Run both scripts from the RakkoDock app root.
+
+```sh
+python3 tools/browser_client_test.py
+python3 tools/peer_browser_test.py
+```
+
+The first script checks the hosted browser layout and streaming download using simulated file operations. The second checks a real local WebRTC data channel, transfers and permissions.

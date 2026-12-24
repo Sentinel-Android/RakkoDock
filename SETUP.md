@@ -1,4 +1,4 @@
-# RakkoDock 0.2.3
+# RakkoDock 0.2.5+9
 
 All addresses and credentials are operator/user configuration. The application
 contains no default backend domain, STUN server, TURN server or user domain.
@@ -59,16 +59,12 @@ the encrypted option. Ordinary FTP clients do not speak the WebRTC file protocol
 
 ## WebRTC mode and your own backend
 
-1. Deploy the contents of backend/ as its own Node.js application. Run npm ci,
-   set a random HOST_API_TOKEN of at least 24 characters, then npm start.
-2. Expose the backend over HTTPS and configure its hostname. PUBLIC_ORIGIN is the
-   HTTPS origin without a trailing slash. No hostname is preset.
-3. Configure ICE_SERVERS_JSON, or TURN_URLS and TURN_SHARED_SECRET for your relay.
-   The latter generates temporary coturn REST credentials for each joining peer.
+1. Deploy [RakkoDock-Backend](https://github.com/Sentinel-Android/RakkoDock-Backend) using its setup guide.
+2. Configure PUBLIC_ORIGIN and HOST_API_TOKEN.
+3. Configure STUN and optional TURN servers.
 4. Enter the backend URL and host API key in the application's WebRTC mode.
-   STUN/TURN settings may be supplied by the backend or overridden in the app.
-5. Start the server and copy its WebRTC share link. Open it in another browser,
-   then sign in with the username/password from the main screen.
+5. Start the server and open the generated share link on another device.
+6. Sign in using the username and password from the main screen.
 
 The native app embeds the host engine using Android System WebView or Windows
 Microsoft Edge WebView2 Runtime. A supported, updated system web engine is needed;
@@ -94,16 +90,10 @@ limited to 128 MiB. File access remains dependent on both devices staying online
 
 ## Heroku
 
-The backend is suitable for Heroku's HTTPS/WebSocket web process. Use backend/
-as the deployment root, its Procfile and package-lock.json. Start exactly ONE web
-dyno: this implementation keeps live rooms in memory. Scaling requires a shared
-room registry/message broker before using multiple dynos. WebSocket pings keep
-connections active; dyno restarts disconnect sessions and hosts reconnect.
+Follow the [Heroku deployment guide](https://github.com/Sentinel-Android/RakkoDock-Backend#heroku).
 
-Add the hostname you own in the Heroku application's domain configuration, then
-create the DNS record using the exact DNS target Heroku returns. Set PUBLIC_ORIGIN
-to that HTTPS origin and enable/check Heroku certificate management. User domains
-are supported; neither the app nor this repository presets one.
+The Spring Boot backend requires Java 21 and a single web dyno.
+Active rooms are maintained in memory.
 
 Heroku's standard ingress routes HTTP/WebSockets, not arbitrary public TCP/UDP.
 It is not suitable for hosting the coturn relay itself, even if TURN uses TCP/TLS.

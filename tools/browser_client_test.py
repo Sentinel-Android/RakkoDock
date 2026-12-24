@@ -2,11 +2,11 @@
 import asyncio,base64,json,os,tempfile
 from pathlib import Path
 from playwright.async_api import async_playwright
+from peer_backend_fixture import start_backend, stop_backend
 PROJECT=Path(__file__).resolve().parents[1]
 async def main():
- backend=await asyncio.create_subprocess_exec('node','tools/peer_backend_fixture.mjs',cwd=PROJECT,stdout=asyncio.subprocess.PIPE)
+ backend, base = await start_backend()
  try:
-  base=json.loads(await backend.stdout.readline())['backend']
   async with async_playwright() as pw:
    browser=await pw.chromium.launch(executable_path=os.environ['FTP_TEST_CHROMIUM'],headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
    page=await browser.new_page(accept_downloads=True);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -32,5 +32,5 @@ async def main():
    await browser.close()
    print(json.dumps({'streaming_download_byte_exact':True,'responsive_layouts':2,'browser_errors':errors,'transport':'RPC stub; ICE transport not claimed'},indent=2))
  finally:
-  backend.terminate();await backend.wait()
+  await stop_backend(backend)
 asyncio.run(main())

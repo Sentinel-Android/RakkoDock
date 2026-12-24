@@ -18,6 +18,7 @@ Microsoft WebView2 SDK 1.0.4402.50 supplies the Windows header and redistributab
 loader. Its LICENSE and NOTICE are included in licenses/ and the source SDK
 directory. EventToken.h comes from Microsoft's win32metadata Windows SDK headers.
 The application uses the installed Windows WebView2 Runtime and Android System
-WebView for its WebRTC host engine. The backend uses ws under the MIT licence;
-its package metadata and lockfile are in backend/. XML parsing uses the Dart xml
-package, whose licence is included by Flutter's package licence aggregation.
+WebView for its WebRTC host engine. The separate signaling server
+maintains its own third-party notices in RakkoDock-Backend.
+XML parsing uses the Dart xml package, whose licence is included
+by Flutter's package licence aggregation.

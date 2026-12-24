@@ -2,6 +2,7 @@
 import asyncio,hashlib,json,os,tempfile
 from pathlib import Path
 from playwright.async_api import async_playwright
+from peer_backend_fixture import start_backend, stop_backend
 PROJECT=Path(__file__).resolve().parents[1]
 DART=os.environ.get('DART','dart')
 async def line(process):
@@ -22,10 +23,9 @@ async def run():
                 '--allow-loopback-peers','--no-cli','--log-file=stdout',
                 '--pidfile='+str(folder/'turn.pid'),stdout=asyncio.subprocess.DEVNULL,stderr=asyncio.subprocess.DEVNULL)
             await asyncio.sleep(0.4)
-        backend=await asyncio.create_subprocess_exec('node','tools/peer_backend_fixture.mjs',cwd=PROJECT,stdout=asyncio.subprocess.PIPE)
-        host=None
+        host = backend = None
         try:
-            base=(await line(backend))['backend']
+            backend, base = await start_backend()
             config=os.environ.get('PEER_E2E_CONFIG','{}')
             host=await asyncio.create_subprocess_exec(DART,'run','tools/peer_fixture.dart',base,str(folder),config,cwd=PROJECT,stdout=asyncio.subprocess.PIPE)
             host_url=(await line(host))['url']
@@ -83,7 +83,9 @@ async def run():
                 checks.append('Host shutdown ended the remote session')
                 await browser.close()
         finally:
-            for process in [host,backend,turn]:
+            if backend is not None:
+                await stop_backend(backend)
+            for process in [host,turn]:
                 if process and process.returncode is None:
                     process.terminate()
                     try:await asyncio.wait_for(process.wait(),5)
