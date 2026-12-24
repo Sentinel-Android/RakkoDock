@@ -1,0 +1,55 @@
+{
+  "RakkoDock": {
+    "logoAccent": "#7F45E3",
+    "light": {
+      "background": "#F6F2FF",
+      "surface": "#FFFFFF",
+      "text": "#101C30",
+      "mutedText": "#4F5D71",
+      "primary": {
+        "fill": "#7940D9",
+        "label": "#FFFFFF",
+        "border": null,
+        "hover": "#743DCF",
+        "pressed": "#6D3AC3"
+      },
+      "secondary": {
+        "fill": "#E9DFFF",
+        "label": "#6431B4",
+        "border": "#7143BD",
+        "hover": "#E2D6FB",
+        "pressed": "#DDCFF8"
+      },
+      "focusRing": "#6431B4",
+      "disabled": {
+        "fill": "#E9EBEC",
+        "label": "#536072"
+      }
+    },
+    "dark": {
+      "background": "#151225",
+      "surface": "#231D36",
+      "text": "#F7F9FF",
+      "mutedText": "#BEC7D6",
+      "primary": {
+        "fill": "#BC9AFF",
+        "label": "#0B172B",
+        "border": null,
+        "hover": "#BF9FFF",
+        "pressed": "#C3A4FF"
+      },
+      "secondary": {
+        "fill": "#372752",
+        "label": "#D3BCFF",
+        "border": "#AA8BEA",
+        "hover": "#3F2E5B",
+        "pressed": "#453462"
+      },
+      "focusRing": "#D3BCFF",
+      "disabled": {
+        "fill": "#363148",
+        "label": "#B9C0D0"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "android/app/src/main/jniLibs/arm64-v8a/libcloudflared.so": {
+    "bytes": 29398272,
+    "sha256": "45bf3a7d5e361e0e855e268b5985d35a9d00bcc276b2e9de7dcf0b419924f7ff"
+  },
+  "android/app/src/main/jniLibs/armeabi-v7a/libcloudflared.so": {
+    "bytes": 27798936,
+    "sha256": "c46d0ae9c99d935a1c6d33e637942ace797ba695eb4fcd75447ce6c8737b3f79"
+  },
+  "third_party/cloudflared/windows/cloudflared.exe": {
+    "bytes": 56006800,
+    "sha256": "6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264"
+  }
+}

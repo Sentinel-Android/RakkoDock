@@ -1,0 +1,22 @@
+[
+  {
+    "name": "go1.27.5.linux-amd64.tar.gz",
+    "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+    "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+  },
+  {
+    "name": "cloudflared-windows-amd64.exe",
+    "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe",
+    "sha256": "6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264"
+  },
+  {
+    "name": "cloudflared-linux-amd64",
+    "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64",
+    "sha256": "758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
+  },
+  {
+    "name": "cloudflared-2026.12.2.tar.gz",
+    "url": "https://github.com/cloudflare/cloudflared/archive/refs/tags/2026.12.2.tar.gz",
+    "sha256": "e3d378cd68010c3f911b9ca33b3b3ea434de21ad5b0863ed5ceecaa311247a4a"
+  }
+]

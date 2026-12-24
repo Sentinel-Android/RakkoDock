@@ -1,0 +1,8 @@
+
+# Track the supplied Gradle wrapper and the blank signing template.
+!gradlew
+!gradlew.bat
+!gradle/wrapper/gradle-wrapper.jar
+!key.properties.example
+
+GeneratedPluginRegistrant.java

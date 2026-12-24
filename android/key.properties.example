@@ -1,0 +1,5 @@
+# Copy to android/key.properties locally. Use forward slashes for Windows paths.
+storeFile=
+storePassword=
+keyAlias=
+keyPassword=

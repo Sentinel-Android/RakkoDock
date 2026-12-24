@@ -1,0 +1,21 @@
+name: ftp_server_app
+description: Share selected storage locations from Android and Windows over FTP.
+publish_to: none
+version: 0.2.5+9
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  path: ^1.9.1
+  xml: 6.6.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
+    - licenses/
+    - assets/peer/host.js
+    - THIRD_PARTY_NOTICES.md

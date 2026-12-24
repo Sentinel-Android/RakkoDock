@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RakkoDock · Shared files</title>
+<link rel="icon" href="/logo.png"><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head><body>
+<main class="rd" data-theme="light">
+  <div class="rd-top">
+    <div class="rd-inner">
+      <div class="rd-word"><img src="/logo.png" width="40" height="40" alt="">RakkoDock</div>
+      <span class="rd-demo-tag">Web files</span>
+      <div class="rd-right">
+        <button class="rd-icon" type="button" data-rd-theme aria-label="Switch to light mode"><span data-rd-icon="sun"></span></button>
+        <button class="rd-plain" type="button" data-rd-out hidden id="logout" aria-label="Sign out"><span data-rd-icon="logout"></span><span>Sign out</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="rd-inner rd-body">
+    <section class="rd-signin" id="login" hidden>
+      <img width="68" height="68" src="/logo.png" alt="">
+      <h1>Sign in to RakkoDock</h1>
+      <p>Enter the username and password shown in the RakkoDock app on the device sharing these folders.</p>
+      <form id="login-form" method="post">
+        <label>Username<input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <button class="rd-primary" type="submit">Sign in <span data-rd-icon="arrow"></span></button>
+      </form>
+    </section>
+    <div id="files" hidden>
+            <nav aria-label="Folder path" class="rd-path" data-rd-path hidden></nav>
+      <div class="rd-intro">
+        <div>
+          <h1 tabindex="-1" data-rd-name>Shared locations</h1>
+          <p data-rd-hint>Choose a folder to see what’s inside.</p>
+        </div>
+        <div class="rd-actions">
+          <button type="button" class="rd-secondary" id="mkdir" data-rd-new hidden><span data-rd-icon="folderAdd"></span>New folder</button>
+          <button type="button" class="rd-primary" id="upload-label" hidden><span data-rd-icon="upload"></span>Upload</button>
+          <input id="upload" type="file" multiple hidden>
+          <button type="button" class="rd-icon" id="refresh" title="Refresh" aria-label="Refresh"><span data-rd-icon="reset"></span></button>
+        </div>
+      </div>
+      <div class="rd-tiles" data-rd-tiles></div>
+      <template id="rd-folder-art"><span class="rd-art">
+            <svg viewBox="0 0 116 84" aria-hidden="true">
+              <path fill="#7953C8" d="M6 19Q6 11 14 11H42Q46 11 50 16L56 21H100Q110 21 110 31V71Q110 79 100 79H14Q6 79 6 70Z"/>
+              <g transform="rotate(9 75 32)"><rect x="46" y="3" width="54" height="43" rx="5" fill="#ede6ff"/><rect x="50" y="7" width="46" height="32" rx="3" fill="#b2c7ff"/><circle cx="85" cy="16" r="5" fill="#ffefa7"/><path fill="#5683bd" d="M50 33L66 16 83 33 91 24 96 30V39H50Z"/></g>
+              <path fill="#BE9CFB" d="M3 38Q2 31 10 31H47Q51 31 55 34L61 38H106Q114 38 113 46L110 72Q109 80 100 80H15Q6 80 6 72Z"/>
+              <path fill="#AD87EF" d="M4 46Q4 39 12 39H106Q114 39 113 46L110 72Q109 80 100 80H15Q6 80 6 72Z"/>
+              <path stroke="#ECDEFF" stroke-width="4" stroke-linecap="round" d="M18 68H39"/>
+            </svg>
+          </span><span class="rd-art">
+            <svg viewBox="0 0 116 84" aria-hidden="true">
+              <path fill="#505DBB" d="M6 19Q6 11 14 11H42Q46 11 50 16L56 21H100Q110 21 110 31V71Q110 79 100 79H14Q6 79 6 70Z"/>
+              <g transform="rotate(-8 50 29)"><rect x="30" y="6" width="48" height="50" rx="5" fill="#BECEFF"/></g>
+              <g transform="rotate(9 73 32)"><rect x="49" y="3" width="44" height="52" rx="5" fill="#F5F8FF"/><path stroke="#839CDD" stroke-linecap="round" stroke-width="3" d="M57 13H74M57 20H85M57 27H80"/></g>
+              <path fill="#A1B4FF" d="M3 38Q2 31 10 31H47Q51 31 55 34L61 38H106Q114 38 113 46L110 72Q109 80 100 80H15Q6 80 6 72Z"/>
+              <path fill="#879CF6" d="M4 46Q4 39 12 39H106Q114 39 113 46L110 72Q109 80 100 80H15Q6 80 6 72Z"/>
+              <path stroke="#E3ECFF" stroke-width="4" stroke-linecap="round" d="M18 68H39"/>
+            </svg>
+          </span></template>
+      <div data-rd-contents hidden>
+        <div class="rd-filter">
+          <label><span data-rd-icon="search"></span><input type="search" data-rd-search placeholder="Search this folder" aria-label="Search this folder" autocomplete="off"></label>
+          <button type="button" data-rd-order class="rd-plain" aria-label="Sort by name, currently ascending"><span data-rd-icon="sort"></span><span data-rd-sorted>Name A–Z</span></button>
+        </div>
+        <ul class="rd-list" data-rd-list aria-label="Files and folders"></ul>
+      </div>
+      <div class="rd-empty" data-rd-empty hidden></div>
+    </div>
+    <div class="rd-bottom">
+      <div id="message" role="status" aria-live="polite">Connecting to RakkoDock…</div>
+    </div>
+  </div>
+  <dialog class="rd-dialog" aria-labelledby="rd-dialog-title">
+    <form data-rd-form>
+      <div class="rd-dialog-title"><h4 id="rd-dialog-title"></h4><button type="button" class="rd-icon" data-rd-close aria-label="Close file dialog"><span data-rd-icon="close"></span></button></div>
+      <div class="rd-dialog-body" data-rd-dialog-body></div>
+      <p class="rd-warning" role="alert" data-rd-error hidden></p>
+      <div class="rd-dialog-foot">
+        <button type="button" class="rd-secondary" data-rd-cancel>Cancel</button>
+        <button type="submit" class="rd-primary" data-rd-confirm>Save</button>
+      </div>
+    </form>
+  </dialog>
+</main></body></html>

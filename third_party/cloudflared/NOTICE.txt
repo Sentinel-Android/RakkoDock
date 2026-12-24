@@ -1,0 +1,9 @@
+This application bundles Cloudflare cloudflared 2026.12.2 under Apache-2.0.
+Upstream: https://github.com/cloudflare/cloudflared/tree/2026.12.2
+The Windows executable is the upstream release artifact.
+The Android executables are built from that release with android_resolver.go,
+which supplies Android's network DNS addresses to the Go resolver. System CA
+certificates are supplied by the Android host. TLS validation is retained.
+Pinned archives and hashes are recorded in ARCHIVES.json.
+Dependency notices are included in licenses/cloudflared-dependency-notices.txt.
+This application is not affiliated with Cloudflare.
