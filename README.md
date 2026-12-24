@@ -22,7 +22,11 @@ The destinations are configured in lib/branding.dart. Google Play uses the exist
 
 ## WebRTC file browser
 
-The hosted client in [backend/public](backend/public) shares RakkoDock’s file browser design with the Web URL page in `web/`. A full WebRTC share link connects automatically. For manual connections, enter the share ID and access key, then sign in using the device credentials. See the [backend deployment notes](backend/README.md).
+The WebRTC signaling server and browser client are hosted separately using Spring Boot.
+
+See [RakkoDock-Backend](https://github.com/Sentinel-Android/RakkoDock-Backend) for deployment and configuration instructions.
+
+A full WebRTC share link connects automatically. For manual connections, enter the share ID and access key, then sign in using the device credentials.
 
 ## Distribution
 
